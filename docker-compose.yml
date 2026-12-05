@@ -1,0 +1,67 @@
+services:
+  quickbite-user:
+    build:
+      context: ./user-service
+    ports:
+      - "${USER_SERVER_PORT:-8081}:${USER_SERVER_PORT:-8081}"
+    environment:
+      - DB_HOST=${DB_HOST:-quickbite-db}
+      - DB_PORT=${DB_PORT:-5432}
+      - DB_NAME=${USER_DB_NAME:-quickbite_user_db}
+      - DB_USERNAME=${USER_DB_USERNAME:-quickbite_user}
+      - DB_PASSWORD=${USER_DB_PASSWORD:-quickbite_user}
+      - SERVER_PORT=${USER_SERVER_PORT:-8081}
+      - JWT_SECRET_KEY=${USER_JWT_SECRET_KEY}
+      - JWT_EXPIRED_ACCESS=${USER_JWT_EXPIRED_ACCESS}
+      - JWT_EXPIRED_REFRESH=${USER_JWT_EXPIRED_REFRESH}
+    networks:
+      - quickbite-net
+
+  quickbite-restaurant:
+    build:
+      context: ./restaurant-service
+    ports:
+      - "${RESTAURANT_SERVER_PORT:-8082}:${RESTAURANT_SERVER_PORT:-8082}"
+    environment:
+      - DB_HOST=${DB_HOST:-quickbite-db}
+      - DB_PORT=${DB_PORT:-5432}
+      - DB_NAME=${RESTAURANT_DB_NAME:-quickbite_restaurant_db}
+      - DB_USERNAME=${RESTAURANT_DB_USERNAME:-quickbite_restaurant}
+      - DB_PASSWORD=${RESTAURANT_DB_PASSWORD:-quickbite_restaurant}
+      - SERVER_PORT=${RESTAURANT_SERVER_PORT:-8082}
+    networks:
+      - quickbite-net
+
+  quickbite-order:
+    build:
+      context: ./order-service
+    ports:
+      - "${ORDER_SERVER_PORT:-8083}:${ORDER_SERVER_PORT:-8083}"
+    environment:
+      - DB_HOST=${DB_HOST:-quickbite-db}
+      - DB_PORT=${DB_PORT:-5432}
+      - DB_NAME=${ORDER_DB_NAME:-quickbite_order_db}
+      - DB_USERNAME=${ORDER_DB_USERNAME:-quickbite_order}
+      - DB_PASSWORD=${ORDER_DB_PASSWORD:-quickbite_order}
+      - SERVER_PORT=${ORDER_SERVER_PORT:-8083}
+    networks:
+      - quickbite-net
+
+  quickbite-notification:
+    build:
+      context: ./notification-service
+    ports:
+      - "${NOTIFICATION_SERVER_PORT:-8084}:${NOTIFICATION_SERVER_PORT:-8084}"
+    environment:
+      - DB_HOST=${DB_HOST:-quickbite-db}
+      - DB_PORT=${DB_PORT:-5432}
+      - DB_NAME=${NOTIFICATION_DB_NAME:-quickbite_notification_db}
+      - DB_USERNAME=${NOTIFICATION_DB_USERNAME:-quickbite_notification}
+      - DB_PASSWORD=${NOTIFICATION_DB_PASSWORD:-quickbite_notification}
+      - SERVER_PORT=${NOTIFICATION_SERVER_PORT:-8084}
+    networks:
+      - quickbite-net
+
+networks:
+  quickbite-net:
+    external: true
